@@ -11,11 +11,11 @@
     "check:sitemap": "node scripts/validate-sitemap.mjs"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^12.6.13",
+    "@astrojs/cloudflare": "13.1.10",
     "@astrojs/tailwind": "^6.0.2",
-    "astro": "^5.18.1",
+    "astro": "6.4.6",
     "tailwindcss": "^3.4.19",
-    "wrangler": "^4.0.0"
+    "wrangler": "4.114.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.8",
@@ -26,7 +26,11 @@
     "typescript": "^5.9.3"
   },
   "overrides": {
-    "undici": "^7.24.0",
+    "astro": {
+      "esbuild": "0.28.1",
+      "sharp": "0.35.2"
+    },
+    "undici": "7.29.0",
     "picomatch": "^4.0.4",
     "anymatch": {
       "picomatch": "^2.3.2"

@@ -28,6 +28,10 @@ interface Env {
   CONTACT_TO_EMAIL: string;
 }
 
+declare module 'cloudflare:workers' {
+  export const env: Env;
+}
+
 type Runtime = import('@astrojs/cloudflare').Runtime<Env>;
 
 declare namespace App {

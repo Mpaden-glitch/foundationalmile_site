@@ -151,7 +151,7 @@ export async function listAuthorizedSitesForUser(
     .bind(userId)
     .all<AuthorizedSiteRow>();
 
-  return (result.results ?? []).map((row) => ({
+  return (result.results ?? []).map((row: AuthorizedSiteRow) => ({
     id: row.site_id,
     clientId: row.client_id,
     clientName: row.client_name,

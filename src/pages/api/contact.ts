@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { env } from 'cloudflare:workers';
 
 const TURNSTILE_VERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 const RESEND_EMAILS_URL = 'https://api.resend.com/emails';
@@ -29,7 +30,7 @@ const json = (body: object, status: number) =>
     headers: { 'Content-Type': 'application/json' },
   });
 
-export const POST: APIRoute = async ({ request, locals }) => {
+export const POST: APIRoute = async ({ request }) => {
   const ip =
     request.headers.get('CF-Connecting-IP') ??
     request.headers.get('X-Forwarded-For')?.split(',')[0].trim() ??
@@ -78,14 +79,6 @@ export const POST: APIRoute = async ({ request, locals }) => {
   }
 
   // Validate Turnstile token server-side against Cloudflare's API
-  const runtime = (locals as App.Locals).runtime;
-  if (!runtime?.env) {
-    console.error('Astro Cloudflare runtime env is not available');
-    return json({ success: false, message: 'Server configuration error.' }, 500);
-  }
-
-  const { env } = runtime;
-
   const turnstileSecret = env.TURNSTILE_SECRET_KEY;
   if (!turnstileSecret) {
     console.error('TURNSTILE_SECRET_KEY environment variable is not configured');
